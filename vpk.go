@@ -88,6 +88,8 @@ func (vpk *Vpk) getTree() (*VpkTree, error) {
 			break
 		}
 		dir, name := path.Split(completePath)
+		// Remove the trailing slash in dir
+		dir = filepath.Clean(dir)
 		if name == "" {
 			break
 		}
